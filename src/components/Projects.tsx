@@ -30,18 +30,18 @@ export interface ShowcaseProject {
 // ============================================================================
 const PROJECTS: ShowcaseProject[] = [
   {
-    id: 'ai-chatbot',
-    title: 'AI Chatbot',
+    id: 'forgeshield',
+    title: 'ForgeShield',
     description:
-      'Manual support for common student and course queries was slow and repetitive. I built an NLP-driven conversational assistant that understands context, retrieves documentation, and answers questions in real time.',
-    tags: ['Python', 'TensorFlow', 'Flask', 'React'],
+      'Manual receipt verification is slow and misses subtle digital edits. I built a zero-backend forensic web app that detects tampering in real time using browser-native ELA heatmaps, SHA-256 fingerprinting, pHash duplicate detection, and OCR math checks.',
+    tags: ['React', 'Canvas ELA', 'Tesseract.js', 'SHA-256', 'pHash'],
     stats: [
-      { label: 'Intent accuracy', value: '92%' },
-      { label: 'Response time', value: 'Under 1s' },
-      { label: 'Training dataset', value: '10k+ records' },
+      { label: 'Privacy model', value: '100% Client-Side' },
+      { label: 'Tamper detection', value: 'ELA + OCR Math' },
+      { label: 'Duplicate guard', value: '64-bit pHash Vault' },
     ],
-    githubLink: 'https://github.com/YOUR_USERNAME/ai-chatbot',
-    demoLink: 'https://your-demo-link.com/ai-chatbot',
+    githubLink: 'https://github.com/suryakrishnap4-sketch/forgeshield',
+    demoLink: 'https://forgeshield-one.vercel.app',
     imageSrc: '',
     theme: 'navy',
   },
@@ -149,38 +149,42 @@ const ProjectMockup: React.FC<{ project: ShowcaseProject }> = ({ project }) => {
       <div className="relative flex min-h-[290px] items-center justify-center py-4 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1">
         {/* Floating glass badges */}
         <div className="animate-float-slow absolute top-1 left-2 z-20 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white shadow-lg backdrop-blur-md sm:left-4">
-          NLP Intent Engine
+          Forensic ELA Engine
         </div>
         <div className="animate-float-delayed absolute right-1 bottom-2 z-20 rounded-full border border-emerald-300/30 bg-emerald-400/20 px-3 py-1 text-[11px] font-semibold text-emerald-200 shadow-lg backdrop-blur-md sm:right-4">
-          0.42s response
+          0.4s local scan
         </div>
 
-        {/* Phone / Chat Mockup */}
+        {/* Receipt verification mockup */}
         <div className="w-full max-w-[310px] rounded-[28px] border border-white/20 bg-slate-950/65 p-4 shadow-[0_24px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
           <div className="mb-3.5 flex items-center justify-between border-b border-white/10 pb-2.5">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[#22FF55]" />
-              <span className="text-xs font-semibold text-white">Assistant v2.4</span>
+              <span className="text-xs font-semibold text-white">ForgeShield v2.0</span>
             </div>
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-blue-200">
-              Online
+            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-emerald-200">
+              Zero-Upload
             </span>
           </div>
 
-          <div className="space-y-2.5 text-[11.5px]">
-            <div className="ml-auto max-w-[82%] rounded-2xl rounded-br-xs bg-blue-600/90 px-3.5 py-2 text-white">
-              How do I register for the AI &amp; ML elective lab?
-            </div>
-            <div className="mr-auto max-w-[88%] rounded-2xl rounded-bl-xs border border-white/15 bg-white/10 px-3.5 py-2.5 leading-relaxed text-blue-50">
-              Open the CS portal → Electives → Select CS-402 before Friday 5 PM. Syllabus
-              PDF attached.
-            </div>
-            <div className="flex items-center gap-1.5 pt-1">
-              <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] text-blue-100">
-                92% confidence
+          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+            <p className="text-[10px] font-semibold tracking-wide text-white/75">
+              METRO FRESH MARKET · INV-884920
+            </p>
+            <div className="mt-3">
+              <span className="inline-flex rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-200">
+                13% Low Risk — Authentic
               </span>
-              <span className="rounded-full border border-white/15 bg-white/10 px-2.5 py-0.5 text-[10px] text-blue-100">
-                3 sources cited
+            </div>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] text-emerald-100">
+                ELA Clean
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] text-emerald-100">
+                SHA-256 Match
+              </span>
+              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] text-emerald-100">
+                OCR Verified
               </span>
             </div>
           </div>

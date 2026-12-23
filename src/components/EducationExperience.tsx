@@ -40,7 +40,7 @@ const EDUCATION: EducationEntry[] = [
   {
     label: 'UNDERGRADUATE DEGREE',
     pill: '2nd Year · Present', // TODO: replace with start-end years when provided.
-    logo: '/assets/logos/vit-ap.png',
+    logo: `${import.meta.env.BASE_URL}assets/logos/vit-ap.png`,
     tileBg: '#ffffff',
     name: 'Vellore Institute of Technology, Andhra Pradesh (VIT-AP)',
     subtitle: 'Computer Science (AI & ML)',
@@ -55,7 +55,7 @@ const EDUCATION: EducationEntry[] = [
   {
     label: 'SCHOOLING',
     pill: null, // TODO: add school years when provided.
-    logo: '/assets/logos/amrita-vidyalayam.png',
+    logo: `${import.meta.env.BASE_URL}assets/logos/amrita-vidyalayam.png`,
     tileBg: '#10213b',
     name: 'Amrita Vidyalayam',
     subtitle: 'School education',
@@ -75,7 +75,7 @@ const EXPERIENCE: ExperienceEntry[] = [
   {
     startDate: '2026-07-15',
     endDate: 'Present',
-    logo: '/assets/logos/microsoft-club.png',
+    logo: `${import.meta.env.BASE_URL}assets/logos/microsoft-club.png`,
     tileBg: '#ffffff',
     label: '2ND YEAR',
     org: 'Microsoft Club, VIT-AP',
@@ -89,7 +89,7 @@ const EXPERIENCE: ExperienceEntry[] = [
   {
     startDate: '2025-11-12',
     endDate: 'Present',
-    logo: '/assets/logos/data-science-club.png',
+    logo: `${import.meta.env.BASE_URL}assets/logos/data-science-club.png`,
     tileBg: '#ffffff',
     label: '1ST YEAR',
     org: 'Data Science Club, VIT-AP',
