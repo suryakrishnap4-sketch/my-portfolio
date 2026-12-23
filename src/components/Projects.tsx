@@ -20,7 +20,7 @@ export interface ShowcaseProject {
    * Leave as "" to show the built-in interactive floating mockup.
    */
   imageSrc: string;
-  theme: 'navy' | 'lavender' | 'green';
+  theme: 'forgeshield' | 'lavender' | 'green';
 }
 
 // ============================================================================
@@ -43,7 +43,7 @@ const PROJECTS: ShowcaseProject[] = [
     githubLink: 'https://github.com/suryakrishnap4-sketch/forgeshield',
     demoLink: 'https://forgeshield-one.vercel.app',
     imageSrc: '',
-    theme: 'navy',
+    theme: 'forgeshield',
   },
   {
     id: 'ml-prediction-model',
@@ -93,17 +93,17 @@ const THEME_STYLES: Record<
     secondaryBtn: string;
   }
 > = {
-  navy: {
-    card: 'bg-gradient-to-br from-[#17130A] via-[#241907] to-[#3B280C] text-white border border-amber-400/20',
+  forgeshield: {
+    card: 'text-white',
     title: 'text-white',
-    description: 'text-amber-100/85',
-    tag: 'border border-amber-300/25 bg-amber-200/10 text-amber-50 backdrop-blur-sm',
-    statBorder: 'border-amber-100/15',
-    statLabel: 'text-amber-200/75',
-    statValue: 'text-white',
+    description: 'text-neutral-300',
+    tag: 'border border-amber-400/20 bg-white/[0.04] text-amber-100 backdrop-blur-sm',
+    statBorder: 'border-white/10',
+    statLabel: 'text-neutral-400',
+    statValue: 'text-amber-300 font-semibold',
     primaryBtn: 'bg-white text-neutral-950 hover:bg-amber-50',
     secondaryBtn:
-      'border border-amber-200/25 bg-white/5 text-amber-50 hover:bg-amber-200/10',
+      'border border-white/15 bg-white/[0.04] text-white hover:bg-white/[0.08]',
   },
   lavender: {
     card: 'bg-gradient-to-br from-[#FFFFFF] via-[#F7F6FF] to-[#ECE9FE] text-neutral-950 border border-[#E4DFF9]',
@@ -145,48 +145,79 @@ const ProjectMockup: React.FC<{ project: ShowcaseProject }> = ({ project }) => {
   }
 
   // Built-in placeholder visual mockups with floating chips per card theme
-  if (project.theme === 'navy') {
+  if (project.theme === 'forgeshield') {
     return (
       <div className="relative flex min-h-[290px] items-center justify-center py-4 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1">
-        {/* Floating glass badges */}
-        <div className="animate-float-slow absolute top-1 left-2 z-20 rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-1 text-[11px] font-medium text-amber-100 shadow-lg backdrop-blur-md sm:left-4">
-          Forensic ELA Engine
+        <div className="animate-float-slow absolute top-1 left-2 z-20 flex items-center gap-2 rounded-full border border-amber-400/40 bg-[#0d0f14]/90 px-3 py-1 text-[11px] font-medium text-amber-300 shadow-lg backdrop-blur-md sm:left-4">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-amber-400" />
+          ELA Heatmap Engine
         </div>
-        <div className="animate-float-delayed absolute right-1 bottom-2 z-20 rounded-full border border-emerald-300/30 bg-emerald-400/20 px-3 py-1 text-[11px] font-semibold text-emerald-200 shadow-lg backdrop-blur-md sm:right-4">
+        <div className="animate-float-delayed absolute right-1 bottom-2 z-20 rounded-full bg-amber-400 px-3 py-1 text-[11px] font-bold text-neutral-950 shadow-[0_0_18px_rgba(245,197,66,0.25)] sm:right-4">
           0.4s local scan
         </div>
 
-        {/* Receipt verification mockup */}
-        <div className="w-full max-w-[310px] rounded-[28px] border border-amber-200/20 bg-[#17130A]/85 p-4 shadow-[0_24px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
-          <div className="mb-3.5 flex items-center justify-between border-b border-amber-100/10 pb-2.5">
+        <div className="w-full max-w-[360px] rounded-2xl border border-amber-400/25 bg-[#0a0c10]/85 p-4 shadow-[0_0_50px_rgba(245,197,66,0.12)] backdrop-blur-xl">
+          <div className="mb-4 flex items-center justify-between border-b border-white/10 pb-3">
             <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#22FF55]" />
-              <span className="text-xs font-semibold text-white">ForgeShield v2.0</span>
+              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,0.8)]" />
+              <span className="text-xs font-semibold text-white">ForgeShield Scanner</span>
             </div>
-            <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-emerald-200">
+            <span className="rounded-full border border-white/10 bg-white/[0.06] px-2 py-0.5 text-[10px] text-neutral-300">
               Zero-Upload
             </span>
           </div>
 
-          <div className="rounded-2xl border border-amber-100/10 bg-white/[0.04] p-3.5">
-            <p className="text-[10px] font-semibold tracking-wide text-white/75">
-              METRO FRESH MARKET · INV-884920
-            </p>
-            <div className="mt-3">
-              <span className="inline-flex rounded-full border border-emerald-300/25 bg-emerald-400/15 px-2.5 py-1 text-[10px] font-semibold text-emerald-200">
-                13% Low Risk — Authentic
-              </span>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-amber-400/10 via-emerald-400/[0.03] to-transparent p-3 font-mono text-[10px] text-neutral-200">
+              <p className="mb-2 text-[9px] font-bold tracking-[0.12em] text-amber-200">
+                METRO FRESH
+              </p>
+              <div className="space-y-1.5">
+                <div className="flex justify-between gap-1">
+                  <span>Coffee</span>
+                  <span>$12.00</span>
+                </div>
+                <div className="flex justify-between gap-1">
+                  <span>Milk 1L</span>
+                  <span>$4.50</span>
+                </div>
+                <div className="flex justify-between gap-1">
+                  <span>Bread</span>
+                  <span>$5.25</span>
+                </div>
+              </div>
+              <div className="my-2 border-t border-dashed border-white/25" />
+              <div className="flex justify-between gap-1 font-bold text-emerald-300">
+                <span>TOTAL</span>
+                <span>$21.75</span>
+              </div>
+              <div className="absolute inset-x-2 top-1/2 z-10 h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent shadow-[0_0_10px_#fbbf24]" />
             </div>
-            <div className="mt-3 flex flex-wrap gap-1.5">
-              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] text-emerald-100">
-                ELA Clean
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] text-emerald-100">
-                SHA-256 Match
-              </span>
-              <span className="rounded-full border border-white/15 bg-white/10 px-2 py-1 text-[9px] text-emerald-100">
-                OCR Verified
-              </span>
+
+            <div className="flex min-w-0 flex-col justify-center">
+              <div className="flex items-center gap-2">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-emerald-400/80 bg-emerald-400/10 text-[11px] font-bold text-emerald-300 shadow-[0_0_16px_rgba(52,211,153,0.2)]">
+                  13%
+                </div>
+                <div className="min-w-0">
+                  <p className="text-[10px] font-bold tracking-wide text-emerald-300">
+                    AUTHENTIC
+                  </p>
+                  <p className="mt-0.5 text-[9px] text-neutral-300">Low Risk Score</p>
+                  <p className="mt-0.5 text-[9px] text-neutral-500">#INV-884920</p>
+                </div>
+              </div>
+              <div className="mt-4 grid grid-cols-3 gap-1">
+                <span className="rounded-md border border-emerald-400/20 bg-emerald-400/[0.06] px-1 py-1 text-center text-[8px] font-medium text-emerald-200">
+                  ELA ✓
+                </span>
+                <span className="rounded-md border border-emerald-400/20 bg-emerald-400/[0.06] px-1 py-1 text-center text-[8px] font-medium text-emerald-200">
+                  SHA-256 ✓
+                </span>
+                <span className="rounded-md border border-emerald-400/20 bg-emerald-400/[0.06] px-1 py-1 text-center text-[8px] font-medium text-emerald-200">
+                  OCR ✓
+                </span>
+              </div>
             </div>
           </div>
         </div>
@@ -347,6 +378,15 @@ export const Projects: React.FC = () => {
             <RevealSection key={project.id}>
               <article
                 className={`group rounded-[32px] p-7 shadow-[0_12px_40px_rgba(0,0,0,0.06)] transition-all duration-300 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_rgba(0,0,0,0.1)] sm:p-10 lg:p-12 ${styles.card}`}
+                style={
+                  project.id === 'forgeshield'
+                    ? {
+                        background:
+                          'radial-gradient(circle at 82% 18%, rgba(245, 197, 66, 0.20), transparent 46%), linear-gradient(145deg, #090A0D 0%, #111318 65%, #16140F 100%)',
+                        border: '1px solid rgba(245, 197, 66, 0.25)',
+                      }
+                    : undefined
+                }
               >
                 <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
                   {/* LEFT SIDE: Title, Problem/Solution description, Tech tags, Key stats, Action buttons */}
