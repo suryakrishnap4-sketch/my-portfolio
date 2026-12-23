@@ -94,15 +94,16 @@ const THEME_STYLES: Record<
   }
 > = {
   navy: {
-    card: 'bg-gradient-to-br from-[#0B132B] via-[#13295B] to-[#1D4ED8] text-white border border-blue-900/40',
+    card: 'bg-gradient-to-br from-[#17130A] via-[#241907] to-[#3B280C] text-white border border-amber-400/20',
     title: 'text-white',
-    description: 'text-blue-100/85',
-    tag: 'border border-white/20 bg-white/10 text-white backdrop-blur-sm',
-    statBorder: 'border-white/15',
-    statLabel: 'text-blue-200/75',
+    description: 'text-amber-100/85',
+    tag: 'border border-amber-300/25 bg-amber-200/10 text-amber-50 backdrop-blur-sm',
+    statBorder: 'border-amber-100/15',
+    statLabel: 'text-amber-200/75',
     statValue: 'text-white',
-    primaryBtn: 'bg-white text-neutral-950 hover:bg-blue-50',
-    secondaryBtn: 'border border-white/25 bg-white/10 text-white hover:bg-white/20',
+    primaryBtn: 'bg-white text-neutral-950 hover:bg-amber-50',
+    secondaryBtn:
+      'border border-amber-200/25 bg-white/5 text-amber-50 hover:bg-amber-200/10',
   },
   lavender: {
     card: 'bg-gradient-to-br from-[#FFFFFF] via-[#F7F6FF] to-[#ECE9FE] text-neutral-950 border border-[#E4DFF9]',
@@ -148,7 +149,7 @@ const ProjectMockup: React.FC<{ project: ShowcaseProject }> = ({ project }) => {
     return (
       <div className="relative flex min-h-[290px] items-center justify-center py-4 transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:translate-x-1">
         {/* Floating glass badges */}
-        <div className="animate-float-slow absolute top-1 left-2 z-20 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-medium text-white shadow-lg backdrop-blur-md sm:left-4">
+        <div className="animate-float-slow absolute top-1 left-2 z-20 rounded-full border border-amber-200/25 bg-amber-300/10 px-3 py-1 text-[11px] font-medium text-amber-100 shadow-lg backdrop-blur-md sm:left-4">
           Forensic ELA Engine
         </div>
         <div className="animate-float-delayed absolute right-1 bottom-2 z-20 rounded-full border border-emerald-300/30 bg-emerald-400/20 px-3 py-1 text-[11px] font-semibold text-emerald-200 shadow-lg backdrop-blur-md sm:right-4">
@@ -156,8 +157,8 @@ const ProjectMockup: React.FC<{ project: ShowcaseProject }> = ({ project }) => {
         </div>
 
         {/* Receipt verification mockup */}
-        <div className="w-full max-w-[310px] rounded-[28px] border border-white/20 bg-slate-950/65 p-4 shadow-[0_24px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
-          <div className="mb-3.5 flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div className="w-full max-w-[310px] rounded-[28px] border border-amber-200/20 bg-[#17130A]/85 p-4 shadow-[0_24px_50px_rgba(0,0,0,0.35)] backdrop-blur-md">
+          <div className="mb-3.5 flex items-center justify-between border-b border-amber-100/10 pb-2.5">
             <div className="flex items-center gap-2">
               <span className="h-2.5 w-2.5 rounded-full bg-[#22FF55]" />
               <span className="text-xs font-semibold text-white">ForgeShield v2.0</span>
@@ -167,7 +168,7 @@ const ProjectMockup: React.FC<{ project: ShowcaseProject }> = ({ project }) => {
             </span>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.06] p-3.5">
+          <div className="rounded-2xl border border-amber-100/10 bg-white/[0.04] p-3.5">
             <p className="text-[10px] font-semibold tracking-wide text-white/75">
               METRO FRESH MARKET · INV-884920
             </p>
@@ -352,8 +353,15 @@ export const Projects: React.FC = () => {
                   <div className="flex flex-col justify-between lg:col-span-6">
                     <div>
                       <h3
-                        className={`text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl ${styles.title}`}
+                        className={`flex items-center gap-3 text-2xl font-extrabold tracking-[-0.025em] sm:text-3xl ${styles.title}`}
                       >
+                        {project.id === 'forgeshield' && (
+                          <img
+                            src={`${import.meta.env.BASE_URL}assets/forgeshield-logo.png`}
+                            alt="ForgeShield logo"
+                            className="h-10 w-10 rounded-xl border border-amber-300/25 object-contain"
+                          />
+                        )}
                         {project.title}
                       </h3>
 
